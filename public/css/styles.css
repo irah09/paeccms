@@ -1,0 +1,273 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.container {
+    width: 500px;
+    max-width: 90%;
+}
+.form-container {
+    background: #fff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+    position: relative;
+    overflow: hidden;
+}
+.toggle-btns {
+    display: flex;
+    position: relative;
+    margin-bottom: 20px;
+}
+.toggle-btns button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #333;
+}
+.toggle-btns button.active {
+    color: #020202;
+}
+#slider-indicator {
+    position: absolute;
+    bottom: 0;
+    width: 50%;
+    height: 3px;
+    background: #D32F2F;
+    left: 0;
+    transition: left 0.3s ease;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.3s ease;
+}
+form.hidden {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.link {
+    margin-top: 10px;
+    color: #06c;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+.link:hover {
+    text-decoration: underline;
+}
+h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+.logo {
+    display: block;
+    margin: 0 auto 20px;
+    max-width: 120px;
+}
+
+/* --- LOGIN FORM SPECIFIC STYLES --- */
+#login-form .field {
+    position: relative;
+    margin-bottom: 15px;
+}
+#login-form .field i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 16px;
+    pointer-events: none;
+}
+#login-form .field input {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+#login-form button[type="submit"] {
+    padding: 12px;
+    border: none;
+    background: #D32F2F;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* --- REGISTER FORM SPECIFIC STYLES --- */
+#register-form .form-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+    width: 100%;
+}
+#register-form .form-grid-container .field {
+    margin-bottom: 0;
+    position: relative;
+}
+#register-form .form-grid-container .field input,
+#register-form .form-grid-container .field textarea {
+    width: 100%;
+    padding: 8px 10px 8px 30px;
+    font-size: 0.85rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+#register-form .form-grid-container .field select {
+    width: 100%;
+    padding: 8px 10px 8px 30px;
+    font-size: 0.85rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    /* Styles for the custom dropdown arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="black" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 15px;
+}
+#register-form .form-grid-container .field i {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+#register-form button[type="submit"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 10px;
+    background: #D32F2F;
+    color: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+/* --- FORGOT FORM SPECIFIC STYLES --- */
+#forgot-form .field {
+  position: relative;
+  margin-bottom: 15px;
+}
+#forgot-form .field i {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 16px;
+  pointer-events: none;
+}
+#forgot-form .field input {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+#forgot-form button[type="submit"] {
+  padding: 12px;
+  border: none;
+  background: #D32F2F;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+
+/* --- RESET FORM SPECIFIC STYLES --- */
+#reset-form .field {
+  position: relative;
+  margin-bottom: 15px;
+}
+#reset-form .field i {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 16px;
+  pointer-events: none;
+}
+#reset-form .field input {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+#reset-form button[type="submit"] {
+  padding: 12px;
+  border: none;
+  background: #D32F2F;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+
+
+/* --- RESPONSIVE MOBILE STYLES (for screens up to 768px wide) --- */
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+        max-width: 100%;
+    }
+    .form-container {
+        padding: 20px;
+    }
+    #register-form .form-grid-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    #register-form button[type="submit"] {
+        width: 100%;
+    }
+    .field input,
+    .field textarea,
+    #register-form .field input,
+    #register-form .field textarea,
+    #register-form .field select {
+        font-size: 1rem;
+        padding: 10px 10px 10px 35px;
+    }
+    .field i,
+    #register-form .field i {
+        font-size: 1rem;
+        left: 10px;
+    }
+}

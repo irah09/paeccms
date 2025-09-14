@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bridgestone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="form-container">
+      <div class="toggle-btns">
+        <button id="login-tab" class="active">Login</button>
+        <button id="register-tab">Register</button>
+        <div id="slider-indicator"></div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <img src="assets/bridgestone logo.png" alt="Bridgestone Logo" class="logo"/>
+        <div class="field"><input type="email" name="email" placeholder="Email" required/><i class="fa fa-envelope"></i></div>
+        <div class="field"><input type="password" name="password" placeholder="Password" required/><i class="fa fa-lock"></i></div>
+        <button type="submit">Login</button>
+        <a href="/forgot.html">Forgot Password?</a>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden">
+        <img src="assets/bridgestone logo.png" alt="Bridgestone Logo" class="logo"/>
+        <div class="form-grid-container">
+          <div class="field"><input type="text" name="firstname" placeholder="Firstname" required/><i class="fa fa-user"></i></div>
+          <div class="field"><input type="text" name="lastname" placeholder="Lastname" required/><i class="fa fa-user"></i></div>
+          <div class="field"><input type="tel" name="contactNumber" placeholder="Contact (Optional)"/><i class="fa fa-phone"></i></div>
+          <div class="field"><input type="email" name="email" placeholder="Email (Optional)"/><i class="fa fa-envelope"></i></div>
+          <div class="field"><input type="password" name="password" placeholder="Password" required/><i class="fa fa-lock"></i></div>
+          <div class="field"><input type="password" name="confirmPassword" placeholder="Confirm Password" required/><i class="fa fa-lock"></i></div>
+
+          <div class="field">
+            <select id="region-select" name="region" required>
+              <option value="" disabled selected>Region *</option>
+            </select>
+            <i class="fa fa-map-pin"></i>
+          </div>
+          <div class="field">
+            <select id="province-select" name="province" required>
+              <option value="" disabled selected>Province *</option>
+            </select>
+            <i class="fa fa-location-arrow"></i>
+          </div>
+          <div class="field">
+            <select id="city-select" name="city" required>
+              <option value="" disabled selected>City / Municipality *</option>
+            </select>
+            <i class="fa fa-city"></i>
+          </div>
+          <div class="field">
+            <select id="barangay-select" name="barangay" required>
+              <option value="" disabled selected>Barangay *</option>
+            </select>
+            <i class="fa fa-map-marked-alt"></i>
+          </div>
+          <div class="field">
+            <input type="text" name="street" placeholder="Street Address" required/><i class="fa fa-map-marker"></i>
+          </div>
+          <div class="field">
+            <input type="text" name="zip" placeholder="Zip/Postal Code" required/><i class="fa fa-mail-bulk"></i>
+          </div>
+
+          <button type="submit">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const loginTab = document.getElementById('login-tab');
+    const registerTab = document.getElementById('register-tab');
+    const slider = document.getElementById('slider-indicator');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+
+    // Toggle between login and registration
+    loginTab.addEventListener('click', () => {
+      loginTab.classList.add('active');
+      registerTab.classList.remove('active');
+      slider.style.left = '0';
+      loginForm.classList.remove('hidden');
+      registerForm.classList.add('hidden');
+    });
+
+    registerTab.addEventListener('click', () => {
+      registerTab.classList.add('active');
+      loginTab.classList.remove('active');
+      slider.style.left = '50%';
+      registerForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+    });
+
+    // Serialize form
+    function serializeForm(form) {
+      return new URLSearchParams(new FormData(form));
+    }
+
+    // Login handler
+    loginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const res = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: serializeForm(loginForm),
+          credentials: 'same-origin'
+        });
+        const json = await res.json();
+        if (json.success) window.location.href = '/dashboard';
+        else alert(json.error || 'Login failed.');
+      } catch (err) {
+        console.error('Login failed:', err);
+        alert('Network error.');
+      }
+    });
+
+    // Region/Province/City/Barangay JSON data
+    let regions = [], provinces = [], cities = [], barangays = [];
+
+    // Cascading Dropdown
+    document.addEventListener('DOMContentLoaded', () => {
+      const regionSelect = document.getElementById('region-select');
+      const provinceSelect = document.getElementById('province-select');
+      const citySelect = document.getElementById('city-select');
+      const barangaySelect = document.getElementById('barangay-select');
+
+      Promise.all([
+        fetch('ph-json/region.json').then(res => res.json()),
+        fetch('ph-json/province.json').then(res => res.json()),
+        fetch('ph-json/city.json').then(res => res.json()),
+        fetch('ph-json/barangay.json').then(res => res.json())
+      ]).then(([regionData, provinceData, cityData, barangayData]) => {
+        regions = regionData;
+        provinces = provinceData;
+        cities = cityData;
+        barangays = barangayData;
+        populateRegions();
+      }).catch(err => console.error("Error loading JSON:", err));
+
+      function populateRegions() {
+        regionSelect.innerHTML = '<option value="" disabled selected>Region *</option>';
+        regions.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r.region_code;   // keep code
+          opt.textContent = r.region_name;
+          regionSelect.appendChild(opt);
+        });
+      }
+
+      function populateProvinces(regionCode) {
+        provinceSelect.innerHTML = '<option value="" disabled selected>Province *</option>';
+        provinces.filter(p => p.region_code === regionCode).forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.province_code;
+          opt.textContent = p.province_name;
+          provinceSelect.appendChild(opt);
+        });
+      }
+
+      function populateCities(provinceCode) {
+        citySelect.innerHTML = '<option value="" disabled selected>City / Municipality *</option>';
+        cities.filter(c => c.province_code === provinceCode).forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.city_code;
+          opt.textContent = c.city_name;
+          citySelect.appendChild(opt);
+        });
+      }
+
+      function populateBarangays(cityCode) {
+        barangaySelect.innerHTML = '<option value="" disabled selected>Barangay *</option>';
+        barangays.filter(b => b.city_code === cityCode).forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b.brgy_code;
+          opt.textContent = b.brgy_name;
+          barangaySelect.appendChild(opt);
+        });
+      }
+
+      // Event listeners
+      regionSelect.addEventListener('change', e => populateProvinces(e.target.value));
+      provinceSelect.addEventListener('change', e => populateCities(e.target.value));
+      citySelect.addEventListener('change', e => populateBarangays(e.target.value));
+    });
+
+    // Helper: code → name
+    function getAddressNames(regionCode, provinceCode, cityCode, barangayCode) {
+      const regionObj   = regions.find(r => r.region_code === regionCode);
+      const provinceObj = provinces.find(p => p.province_code === provinceCode);
+      const cityObj     = cities.find(c => c.city_code === provinceCode ? c.city_code : cityCode);
+      const barangayObj = barangays.find(b => b.brgy_code === barangayCode);
+      return {
+        region: regionObj ? regionObj.region_name : null,
+        province: provinceObj ? provinceObj.province_name : null,
+        city: cityObj ? cityObj.city_name : null,
+        barangay: barangayObj ? barangayObj.brgy_name : null
+      };
+    }
+
+    // Registration handler
+    registerForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const pw = registerForm.password.value, cpw = registerForm.confirmPassword.value;
+      if (pw !== cpw) return alert('Passwords do not match.');
+
+      // Convert codes → names before sending
+      const { region, province, city, barangay } = getAddressNames(
+        registerForm.region.value,
+        registerForm.province.value,
+        registerForm.city.value,
+        registerForm.barangay.value
+      );
+
+      const formData = new FormData(registerForm);
+      formData.set("region", region);
+      formData.set("province", province);
+      formData.set("city", city);
+      formData.set("barangay", barangay);
+
+      try {
+        const res = await fetch('/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData),
+          credentials: 'same-origin'
+        });
+        const json = await res.json();
+        if (json.success) {
+          alert('Registration successful! You may now log in.');
+          loginTab.click();
+          registerForm.reset();
+        } else {
+          alert(json.error || 'Registration failed.');
+        }
+      } catch (err) {
+        console.error('Registration failed:', err);
+        alert('Network error.');
+      }
+    });
+  </script>
+</body>
+</html>

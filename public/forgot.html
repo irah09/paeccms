@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<div class="container">  
+  <div class="form-container">
+    <form id="forgot-form">
+      <img src="assets/bridgestone logo.png" alt="Bridgestone Logo" class="logo"/>
+      <div class="field"><input type="email" name="email" placeholder="Input your email" required/><i class="fa fa-envelope"></i></div>
+      <button type="submit">Send Reset Link</button>
+    </form>
+    <a href="/">Back to Login</a>
+  </div>
+</div>
+  <script>
+    document.getElementById('forgot-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = e.target.email.value;
+
+      try {
+        const res = await fetch('/auth/forgot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ email }),
+        });
+        const json = await res.json();
+
+        if (json.success) {
+          alert('Reset link sent! Please check your email.');
+          e.target.reset();
+        } else {
+          alert('Error: ' + (json.error || 'Something went wrong.'));
+        }
+      } catch (err) {
+        alert('Network error. Please try again later.');
+      }
+    });
+  </script>
+</body>
+</html>
